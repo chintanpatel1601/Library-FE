@@ -1,0 +1,45 @@
+<h4>User Dashboard</h4>
+<div class="alert alert-info" *ngIf="message">{{message}}</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Available Books</div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead><tr><th>Title</th><th>Author</th><th></th></tr></thead>
+          <tbody>
+            <tr *ngFor="let b of available">
+              <td>{{b.title}}</td>
+              <td>{{b.author}}</td>
+              <td class="text-end pe-3">
+                <button class="btn btn-sm btn-primary" (click)="borrow(b.bookId)">Borrow</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">My Borrowed Books</div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead><tr><th>BookId</th><th>Borrowed</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr *ngFor="let t of borrowed">
+              <td>{{t.bookId}}</td>
+              <td>{{t.borrowDate | date:'short'}}</td>
+              <td>{{t.status}}</td>
+              <td class="text-end pe-3" *ngIf="t.status==='Borrowed'">
+                <button class="btn btn-sm btn-outline-secondary" (click)="return(t.transactionId)">Return</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
